@@ -1,0 +1,42 @@
+<div class="d-flex ">
+  <!-- Sidebar Filter -->
+  <div class="sidebar p-3 border-end ">
+    <h5 class=" mb-3">Search</h5>
+    <input type="text" [(ngModel)]="searchTerm" class="form-control mb-3" (keyup.enter)="applySearch()">
+
+   <h5 class=" mb-3">Categories</h5>
+<ul class="list-group mb-4">
+
+  <!-- All Categories -->
+  <li class="list-group-item list-group-item-action btn-choose"
+      [class.active]="selectedCategoryId == null"
+      (click)="onCategorySelect(null)">
+    All
+  </li>
+
+  <!-- Dynamic Categories -->
+  <li class="list-group-item list-group-item-action"
+      *ngFor="let c of categories"
+      [class.active]="c.id === selectedCategoryId"
+      (click)="onCategorySelect(c.id)">
+    {{ c.name }}
+  </li>
+</ul>
+
+    <h5 class=" mb-3">Filter by Price</h5>
+    <div class="mb-2">
+      <label>Min:</label>
+      <input type="number" [(ngModel)]="minPrice" class="form-control form-control-sm">
+    </div>
+    <div class="mb-2">
+      <label>Max:</label>
+      <input type="number" [(ngModel)]="maxPrice" class="form-control form-control-sm">
+    </div>
+    <button class="btn btn-primary btn-sm w-100 btn-choose" (click)="applyPriceFilter()">Apply</button>
+  </div>
+
+  <!-- Product List (Child) -->
+  <div class="flex-grow-1 p-3">
+    <app-product-list [paginationParams]="paginationParams"></app-product-list>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<footer class="site-footer" id="contact">
+  <div class="container">
+
+    <!-- يظهر فقط في الـ Home Page -->
+    <div *ngIf="isHomePage; else minimizedFooter">
+      <div class="row g-4">
+        
+        <!-- شعار + وصف -->
+        <div class="col-lg-4">
+          <h5 class="footer-logo mb-3">
+            <i class="fas fa-shopping-bag me-2"></i> ShopHub
+          </h5>
+          <p>Your trusted destination for the latest fashion, electronics, and lifestyle products.</p>
+          <div class="social-icons mt-4">
+            <a href="#" class="me-2"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="me-2"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="me-2"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="me-2"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <!-- روابط سريعة -->
+        <div class="col-lg-2 col-md-4 col-6">
+          <h5 class="mb-4">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a [routerLink]="['/']">Home</a></li>
+            <li><a [routerLink]="['/products']">Shop</a></li>
+            <li><a [routerLink]="['/cart']">Cart</a></li>
+            <li><a [routerLink]="['/checkout']">Checkout</a></li>
+            <li><a [routerLink]="['/contact']">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- أقسام التسوق -->
+        <div class="col-lg-3 col-md-4 col-6">
+          <h5 class="mb-4">Shop Categories</h5>
+          <ul class="list-unstyled">
+            <li><a [routerLink]="['/category/electronics']">Electronics</a></li>
+            <li><a [routerLink]="['/category/fashion']">Fashion</a></li>
+            <li><a [routerLink]="['/category/home']">Home & Living</a></li>
+            <li><a [routerLink]="['/category/beauty']">Beauty & Health</a></li>
+          </ul>
+        </div>
+
+        <!-- تواصل معنا -->
+        <div class="col-lg-3 col-md-4">
+          <h5 class="mb-4">Contact Us</h5>
+          <ul class="list-unstyled">
+            <li class="d-flex mb-3"><i class="fas fa-map-marker-alt me-3 pt-1"></i><span>123 E-Commerce St, Shopping City, SC 12345</span></li>
+            <li class="d-flex mb-3"><i class="fas fa-phone me-3 pt-1"></i><span>+1 (800) 123-4567</span></li>
+            <li class="d-flex"><i class="fas fa-envelope me-3 pt-1"></i><span>support@myshop.com</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- حقوق الملكية -->
+      <div class="copyright-text text-center">
+        <p class="mb-0">&copy; {{currentYear}} MyShop. All rights reserved.</p>
+      </div>
+    </div>
+
+    <!-- نسخة مصغرة لجميع الصفحات غير الـ Home -->
+    <ng-template #minimizedFooter>
+      <div class="minimized-footer-content text-center">
+        <p class="mb-0">&copy; {{currentYear}} MyShop. All rights reserved.</p>
+      </div>
+    </ng-template>
+
+  </div>
+</footer>

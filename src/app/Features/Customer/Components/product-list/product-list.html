@@ -1,0 +1,8 @@
+<div class="row row-cols-1 row-cols-md-3 g-4 flex-grow-1 ">
+  <div class="col" *ngFor="let p of products">
+    <app-product [product]="p"></app-product>
+  </div>
+</div>
+
+<div #anchor></div>
+<app-modal [title]="errorMessage" [size]="size" *ngIf="isError"></app-modal>

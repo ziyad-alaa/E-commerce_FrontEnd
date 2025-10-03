@@ -1,0 +1,174 @@
+<nav class="navbar navbar-expand-lg navbar-light fixed-top professional-navbar">
+  <div class="container">
+    <!-- Brand Logo -->
+    <a class="navbar-brand d-flex align-items-center" routerLink="/">
+      <div class="brand-icon">
+        <i class="fas fa-shopping-bag"> ShopHub
+     
+      </i>
+      </div>
+    </a>
+
+    <!-- Mobile Toggle Button -->
+    <button 
+      class="navbar-toggler border-0" 
+      type="button" 
+      data-bs-toggle="collapse" 
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav" 
+      aria-expanded="false" 
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navigation Content -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Main Navigation Links -->
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link fw-medium"
+             routerLink="/"
+             routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact: true}"
+             (click)="setActive('/')">
+            <i class="fas fa-home me-2"></i>Home
+          </a>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link fw-medium"
+             routerLink="/products"
+             routerLinkActive="active"
+             (click)="setActive('/products')">
+            <i class="fas fa-store me-2"></i>Shop
+          </a>
+        </li>
+
+        
+      </ul>
+
+      <!-- Right Side Actions -->
+      <div class="d-flex align-items-center navbar-actions">
+        
+        
+
+        <!-- Cart Icon -->
+        <a routerLink="/cart" class="cart-link me-3" title="Shopping Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-badge" *ngIf="cartItemCount > 0">{{ cartItemCount }}</span>
+        </a>
+
+      
+
+        <!-- Authentication Section -->
+     <ng-container *ngIf="!isLoggedIn; else profileMenu">
+  <!-- Register Dropdown - Updated to FontAwesome 6 -->
+  <div class="dropdown me-2" 
+       (mouseenter)="showRegisterDropdown()" 
+       (mouseleave)="hideRegisterDropdown()">
+    <button 
+      class="btn btn-outline-primary dropdown-toggle register-btn" 
+      type="button"
+      [class.show]="dropdownOpen"
+      (click)="toggleRegisterDropdown()">
+      <i class="fa-solid fa-user-plus me-2"></i>Register
+    </button>
+    <ul class="dropdown-menu register-dropdown" [class.show]="dropdownOpen">
+      <li>
+        <h6 class="dropdown-header">
+          <i class="fa-solid fa-users me-2"></i>Join as
+        </h6>
+      </li>
+      <li>
+        <a class="dropdown-item" 
+           routerLink="/auth/register/customer" 
+           (click)="closeDropdowns()">
+          <i class="fa-solid fa-user me-2"></i>Customer
+          <small class="text-muted d-block">Shop and enjoy deals</small>
+        </a>
+      </li>
+      <li><hr class="dropdown-divider"></li>
+      <li>
+        <a class="dropdown-item" 
+           routerLink="/auth/register/seller" 
+           (click)="closeDropdowns()">
+          <i class="fa-solid fa-store me-2"></i>Seller
+          <small class="text-muted d-block">Sell your products</small>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Login Button -->
+<button class="btn btn-primary login-btn" (click)="login()">
+  <i class="fas fa-home me-2"></i>Login
+</button>
+</ng-container>
+
+        <!-- Profile Menu (When Logged In) -->
+        <ng-template #profileMenu>
+          <div class="dropdown profile-dropdown" 
+               (mouseenter)="showProfileDropdown()" 
+               (mouseleave)="hideProfileDropdown()">
+            <button class="btn btn-profile dropdown-toggle" 
+                    type="button"
+                    [class.show]="profileDropdownOpen"
+                    (click)="toggleProfileDropdown()">
+              <img [src]="userImage || '/assets/default-avatar.png'" 
+                   alt="Profile" 
+                   class="profile-avatar me-2">
+              <span class="d-none d-md-inline">{{ userName || 'User' }}</span>
+              <i class="fas fa-chevron-down ms-2"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end profile-menu" [class.show]="profileDropdownOpen">
+              <li>
+                <div class="dropdown-item-text profile-info">
+                  <div class="d-flex align-items-center">
+                    <img [src]="userImage || '/assets/default-avatar.png'" 
+                         alt="Profile" 
+                         class="profile-avatar-large me-3">
+                    <div>
+                      <div class="fw-semibold">{{ userName || 'User' }}</div>
+                      <div class="text-muted small">{{ userEmail }}</div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="dropdown-item-text profile-info">
+                  <div class="d-flex align-items-center">
+                    Last Login:
+                      <div class="fw-semibold">{{lastlogin || 'Not detect' }}</div>
+                      <div class="text-muted small">{{ lastlogin }}</div>
+                    
+                  </div>
+                </div>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item text-danger" (click)="logout(); closeDropdowns()">
+                  <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </a>
+              </li>
+            </ul>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- Mobile Search Bar -->
+    <div class="mobile-search d-lg-none mt-3" *ngIf="showMobileSearch">
+      <div class="input-group">
+        <input 
+          type="text" 
+          class="form-control" 
+          placeholder="Search products..."
+          [(ngModel)]="searchQuery"
+          (keyup.enter)="onSearch()">
+        <button class="btn btn-primary" type="button" (click)="onSearch()">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,17 @@
+.sidebar {
+  position: fixed;
+  top: 85px;  /* Adjust based on your header height */
+  left: 5px; /* Adjust based on your layout */
+  height: 100vh;     
+  width: 250px;      /* حدد عرض مناسب */
+  overflow-y: auto;  
+  background: #f8e8e8; /* نفس bg-light */
+  border-right: 1px solid #ddd;
+  border-radius:10px;
+}
+
+.btn-choose {
+  background-color: #a59393; /* Bootstrap primary color */
+  color: white;
+  border: none;
+}

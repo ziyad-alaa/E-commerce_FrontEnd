@@ -1,0 +1,29 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* Reset body to normal flow */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* If navbar is fixed-top, push body content down */
+body {
+  padding-top: 70px; /* Adjust to your navbar height */
+}
+
+/* App root flex layout */
+app-root, .app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Main content grows, footer stays at bottom */
+.main-content {
+  flex: 1 1 auto;
+}
+
+footer {
+  flex-shrink: 0;
+}
